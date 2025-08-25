@@ -1,0 +1,333 @@
+@startuml HallReservationSystem
+
+!theme plain
+skinparam classAttributeIconSize 0
+skinparam classFontSize 10
+skinparam classBackgroundColor White
+skinparam classBorderColor Black
+
+' ================= MODEL CLASSES =================
+package "Model" {
+
+    class Hall {
+        - number: int
+        - capacity: int
+        - hourlyRate: double
+        - available: boolean
+        - allowedEventTypes: String[]
+
+        + Hall(number: int, capacity: int, hourlyRate: double, allowedEventTypes: String[])
+        + getNumber(): int
+        + setNumber(number: int): void
+        + getCapacity(): int
+        + setCapacity(capacity: int): void
+        + getHourlyRate(): double
+        + setHourlyRate(hourlyRate: double): void
+        + isAvailable(): boolean
+        + setAvailable(available: boolean): void
+        + getAllowedEventTypes(): String[]
+        + setAllowedEventTypes(allowedEventTypes: String[]): void
+        + toString(): String
+        + equals(obj: Object): boolean
+    }
+
+    class Event {
+        - id: int
+        - name: String
+        - organizer: String
+        - eventType: String
+        - date: String
+        - schedule: String
+        - attendees: int
+        - depositPaid: boolean
+        - assignedHall: Hall
+
+        + Event(id: int, name: String, organizer: String, eventType: String, date: String, schedule: String, attendees: int)
+        + getId(): int
+        + setId(id: int): void
+        + getName(): String
+        + setName(name: String): void
+        + getOrganizer(): String
+        + setOrganizer(organizer: String): void
+        + getEventType(): String
+        + setEventType(eventType: String): void
+        + getDate(): String
+        + setDate(date: String): void
+        + getSchedule(): String
+        + setSchedule(schedule: String): void
+        + getAttendees(): int
+        + setAttendees(attendees: int): void
+        + isDepositPaid(): boolean
+        + setDepositPaid(depositPaid: boolean): void
+        + getAssignedHall(): Hall
+        + setAssignedHall(assignedHall: Hall): void
+        + toString(): String
+        + equals(obj: Object): boolean
+    }
+
+    abstract class User {
+        # name: String
+        # id: String
+        # email: String
+        # phone: String
+        # role: String
+
+        + User(name: String, id: String, email: String, phone: String, role: String)
+        + getName(): String
+        + setName(name: String): void
+        + getId(): String
+        + setId(id: String): void
+        + getEmail(): String
+        + setEmail(email: String): void
+        + getPhone(): String
+        + setPhone(phone: String): void
+        + getRole(): String
+        + setRole(role: String): void
+        + toString(): String
+        + equals(obj: Object): boolean
+    }
+
+    class Organizer {
+        - companyName: String
+        - eventsOrganized: int
+
+        + Organizer(name: String, id: String, email: String, phone: String, companyName: String)
+        + getCompanyName(): String
+        + setCompanyName(companyName: String): void
+        + getEventsOrganized(): int
+        + setEventsOrganized(eventsOrganized: int): void
+        + incrementEventsOrganized(): void
+    }
+
+    class Employee {
+        - employeeCode: String
+        - department: String
+        - permissions: String[]
+
+        + Employee(name: String, id: String, email: String, phone: String, employeeCode: String, department: String)
+        + getEmployeeCode(): String
+        + setEmployeeCode(employeeCode: String): void
+        + getDepartment(): String
+        + setDepartment(department: String): void
+        + getPermissions(): String[]
+        + setPermissions(permissions: String[]): void
+    }
+
+    class Reservation {
+        - reservationId: int
+        - event: Event
+        - hall: Hall
+        - reservationDate: String
+        - status: String
+        - totalCost: double
+
+        + Reservation(reservationId: int, event: Event, hall: Hall, reservationDate: String)
+        + getReservationId(): int
+        + setReservationId(reservationId: int): void
+        + getEvent(): Event
+        + setEvent(event: Event): void
+        + getHall(): Hall
+        + setHall(hall: Hall): void
+        + getReservationDate(): String
+        + setReservationDate(reservationDate: String): void
+        + getStatus(): String
+        + setStatus(status: String): void
+        + getTotalCost(): double
+        + setTotalCost(totalCost: double): void
+        + toString(): String
+    }
+
+    class WaitingList {
+        - pendingEvents: Event[]
+        - maxCapacity: int
+        - currentSize: int
+
+        + WaitingList(maxCapacity: int)
+        + getPendingEvents(): Event[]
+        + setPendingEvents(pendingEvents: Event[]): void
+        + getMaxCapacity(): int
+        + setMaxCapacity(maxCapacity: int): void
+        + getCurrentSize(): int
+        + setCurrentSize(currentSize: int): void
+    }
+
+    class ReservationSystem {
+        - halls: Hall[]
+        - events: Event[]
+        - users: User[]
+        - reservations: Reservation[]
+        - waitingList: WaitingList
+        - maxHalls: int
+        - maxEvents: int
+        - maxUsers: int
+        - maxReservations: int
+
+        + ReservationSystem(maxHalls: int, maxEvents: int, maxUsers: int, maxReservations: int)
+        + getHalls(): Hall[]
+        + setHalls(halls: Hall[]): void
+        + getEvents(): Event[]
+        + setEvents(events: Event[]): void
+        + getUsers(): User[]
+        + setUsers(users: User[]): void
+        + getReservations(): Reservation[]
+        + setReservations(reservations: Reservation[]): void
+        + getWaitingList(): WaitingList
+        + setWaitingList(waitingList: WaitingList): void
+        + addHall(hall: Hall): boolean
+        + getHallByNumber(number: int): Hall
+        + updateHall(hall: Hall): boolean
+        + removeHall(number: int): boolean
+        + addEvent(event: Event): boolean
+        + getEventById(id: int): Event
+        + updateEvent(event: Event): boolean
+        + removeEvent(id: int): boolean
+        + addUser(user: User): boolean
+        + getUserById(id: String): User
+        + updateUser(user: User): boolean
+        + removeUser(id: String): boolean
+        + addReservation(reservation: Reservation): boolean
+        + getReservationById(id: int): Reservation
+        + updateReservation(reservation: Reservation): boolean
+        + removeReservation(id: int): boolean
+    }
+}
+
+' ================= VIEW CLASS =================
+package "View" {
+    class UserInterface {
+        - scanner: Scanner
+        - currentUser: User
+
+        + UserInterface()
+        + showMainMenu(): void
+        + showOrganizerMenu(): void
+        + showEmployeeMenu(): void
+        + displayHallInfo(hall: Hall): void
+        + displayEventInfo(event: Event): void
+        + displayReservationInfo(reservation: Reservation): void
+        + displayHallsList(halls: Hall[]): void
+        + displayEventsList(events: Event[]): void
+        + displayReservationsList(reservations: Reservation[]): void
+        + getHallInput(): Hall
+        + getEventInput(): Event
+        + getUserInput(): User
+        + getStringInput(prompt: String): String
+        + getIntInput(prompt: String): int
+        + getDoubleInput(prompt: String): double
+        + showMessage(message: String): void
+        + showError(errorMessage: String): void
+        + showSuccess(successMessage: String): void
+        + waitForEnter(): void
+        + clearScreen(): void
+        + getCurrentUser(): User
+        + setCurrentUser(currentUser: User): void
+    }
+}
+
+' ================= CONTROLLER CLASSES =================
+package "Controller" {
+    class MainController {
+        - reservationSystem: ReservationSystem
+        - userInterface: UserInterface
+        - organizerController: OrganizerController
+        - employeeController: EmployeeController
+
+        + MainController()
+        + start(): void
+        + authenticateUser(): User
+        + routeToController(user: User): void
+        + initializeSystem(): void
+        + handleUserSession(user: User): void
+        + shutdown(): void
+    }
+
+    class OrganizerController {
+        - reservationSystem: ReservationSystem
+        - userInterface: UserInterface
+        - currentOrganizer: Organizer
+
+        + OrganizerController(reservationSystem: ReservationSystem, userInterface: UserInterface)
+        + setCurrentOrganizer(organizer: Organizer): void
+        + showOrganizerMenu(): void
+        + requestReservation(): void
+        + checkHallAvailability(): void
+        + viewMyEvents(): void
+        + cancelMyReservation(): void
+        + updateMyProfile(): void
+        + viewMyReservations(): void
+        - validateEventData(event: Event): boolean
+        - findAvailableHalls(eventType: String, capacity: int): Hall[]
+    }
+
+    class EmployeeController {
+        - reservationSystem: ReservationSystem
+        - userInterface: UserInterface
+        - currentEmployee: Employee
+
+        + EmployeeController(reservationSystem: ReservationSystem, userInterface: UserInterface)
+        + setCurrentEmployee(employee: Employee): void
+        + showEmployeeMenu(): void
+        + assignHallToEvent(): void
+        + manageWaitingList(): void
+        + viewAllReservations(): void
+        + generateStatistics(): void
+        + processPayments(): void
+        + manageHalls(): void
+        + manageUsers(): void
+        + viewSystemReports(): void
+        - validateBusinessRules(event: Event, hall: Hall): boolean
+        - calculateMonthlyRevenue(): double
+        - generateMonthlyEventReport(): String
+        - processWaitingListEvent(): boolean
+    }
+}
+
+' ================= RELATIONSHIPS =================
+
+' Inheritance
+User <|-- Organizer
+User <|-- Employee
+
+' Composition and Aggregation
+ReservationSystem *-- "0..*" Hall
+ReservationSystem *-- "0..*" Event
+ReservationSystem *-- "0..*" User
+ReservationSystem *-- "0..*" Reservation
+ReservationSystem *-- "1" WaitingList
+
+WaitingList o-- "0..*" Event
+
+Reservation --> "1" Event
+Reservation --> "1" Hall
+Event --> "0..1" Hall
+
+' Controller Dependencies
+MainController --> ReservationSystem
+MainController --> UserInterface
+MainController --> OrganizerController
+MainController --> EmployeeController
+
+OrganizerController --> ReservationSystem
+OrganizerController --> UserInterface
+OrganizerController --> Organizer
+
+EmployeeController --> ReservationSystem
+EmployeeController --> UserInterface
+EmployeeController --> Employee
+
+UserInterface --> User
+
+' Notes
+note right of Hall : Small: ["wedding", "birthday", "corporate"]\nMedium: ["wedding", "corporate", "conference"]\nLarge: ["VIP", "international_conference", "gala"]
+
+note right of Event : Must validate:\n- Deposit payment\n- Hall capacity\n- Event type compatibility\n- Schedule conflicts
+
+note right of ReservationSystem : Central data repository\nManages all system entities\nProvides CRUD operations
+
+note top of MainController : Entry point of the application\nHandles user authentication\nCoordinates system flow
+
+note left of OrganizerController : Business logic for:\n- Event creation\n- Reservation requests\n- Availability checking
+
+note left of EmployeeController : Business logic for:\n- Hall assignments\n- Payment processing\n- System administration\n- Statistics generation
+
+@enduml
