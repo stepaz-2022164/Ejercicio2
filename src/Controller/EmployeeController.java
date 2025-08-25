@@ -13,29 +13,16 @@ public class EmployeeController {
     private static final double DEPOSIT_PERCENTAGE = 0.30; // 30% deposit required
     private static final int MINIMUM_ADVANCE_DAYS = 7; // Minimum days in advance for booking
 
-    /**
-     * Constructor to initialize EmployeeController
-     * @param reservationSystem The main system data repository
-     * @param userInterface The user interface handler
-     */
     public EmployeeController(ReservationSystem reservationSystem, UserInterface userInterface) {
         this.reservationSystem = reservationSystem;
         this.userInterface = userInterface;
         this.currentEmployee = null;
     }
 
-    /**
-     * Set the current employee for the session
-     * @param employee The employee to set as current
-     */
     public void setCurrentEmployee(Employee employee) {
         this.currentEmployee = employee;
     }
 
-    /**
-     * Assign a hall to an event
-     * Implements business rules and validates assignment
-     */
     public void assignHallToEvent() {
         if (currentEmployee == null) {
             userInterface.showError("No employee logged in.");
@@ -139,10 +126,6 @@ public class EmployeeController {
         userInterface.waitForEnter();
     }
 
-    /**
-     * Manage the waiting list
-     * Process events in waiting list and assign halls when available
-     */
     public void manageWaitingList() {
         if (currentEmployee == null) {
             userInterface.showError("No employee logged in.");
@@ -193,9 +176,6 @@ public class EmployeeController {
         userInterface.waitForEnter();
     }
 
-    /**
-     * View all reservations in the system
-     */
     public void viewAllReservations() {
         if (currentEmployee == null) {
             userInterface.showError("No employee logged in.");
@@ -244,10 +224,6 @@ public class EmployeeController {
         userInterface.waitForEnter();
     }
 
-    /**
-     * Process payments for reservations
-     * Handle deposit payments and full payments
-     */
     public void processPayments() {
         if (currentEmployee == null) {
             userInterface.showError("No employee logged in.");
@@ -325,9 +301,6 @@ public class EmployeeController {
         userInterface.waitForEnter();
     }
 
-    /**
-     * Generate statistics and reports
-     */
     public void generateStatistics() {
         if (currentEmployee == null) {
             userInterface.showError("No employee logged in.");
@@ -373,9 +346,7 @@ public class EmployeeController {
         userInterface.waitForEnter();
     }
 
-    /**
-     * Manage halls in the system
-     */
+
     public void manageHalls() {
         if (currentEmployee == null) {
             userInterface.showError("No employee logged in.");
@@ -421,9 +392,7 @@ public class EmployeeController {
         userInterface.waitForEnter();
     }
 
-    /**
-     * Manage users in the system
-     */
+
     public void manageUsers() {
         if (currentEmployee == null) {
             userInterface.showError("No employee logged in.");
@@ -469,9 +438,6 @@ public class EmployeeController {
         userInterface.waitForEnter();
     }
 
-    /**
-     * View comprehensive system reports
-     */
     public void viewSystemReports() {
         if (currentEmployee == null) {
             userInterface.showError("No employee logged in.");
@@ -483,29 +449,23 @@ public class EmployeeController {
             userInterface.showMessage("System Reports Dashboard");
 
             // System overview
-            userInterface.showMessage("\n╔══════════════════════════════════════╗");
-            userInterface.showMessage("║          SYSTEM OVERVIEW             ║");
-            userInterface.showMessage("╠══════════════════════════════════════╣");
-            userInterface.showMessage("║  Total Halls: " + String.format("%-23d", reservationSystem.getCurrentHallsCount()) + "║");
-            userInterface.showMessage("║  Total Events: " + String.format("%-22d", reservationSystem.getCurrentEventsCount()) + "║");
-            userInterface.showMessage("║  Total Users: " + String.format("%-23d", reservationSystem.getCurrentUsersCount()) + "║");
-            userInterface.showMessage("║  Total Reservations: " + String.format("%-15d", reservationSystem.getCurrentReservationsCount()) + "║");
-            userInterface.showMessage("║  Waiting List Size: " + String.format("%-16d", reservationSystem.getWaitingList().getCurrentSize()) + "║");
-            userInterface.showMessage("╚══════════════════════════════════════╝");
+            userInterface.showMessage("        SYSTEM OVERVIEW             ");
+            userInterface.showMessage("Total Halls: " + String.format("%-23d", reservationSystem.getCurrentHallsCount()));
+            userInterface.showMessage("Total Events: " + String.format("%-22d", reservationSystem.getCurrentEventsCount()));
+            userInterface.showMessage("Total Users: " + String.format("%-23d", reservationSystem.getCurrentUsersCount()));
+            userInterface.showMessage("Total Reservations: " + String.format("%-15d", reservationSystem.getCurrentReservationsCount()));
+            userInterface.showMessage("Waiting List Size: " + String.format("%-16d", reservationSystem.getWaitingList().getCurrentSize()) );
 
             // Quick statistics
             double totalRevenue = calculateTotalRevenue();
             int confirmedReservations = getConfirmedReservationsCount();
             int availableHalls = getAvailableHallsCount();
 
-            userInterface.showMessage("\n╔══════════════════════════════════════╗");
-            userInterface.showMessage("║         QUICK STATISTICS             ║");
-            userInterface.showMessage("╠══════════════════════════════════════╣");
-            userInterface.showMessage("║  Total Revenue: $" + String.format("%-19.2f", totalRevenue) + "║");
-            userInterface.showMessage("║  Confirmed Reservations: " + String.format("%-11d", confirmedReservations) + "║");
-            userInterface.showMessage("║  Available Halls: " + String.format("%-18d", availableHalls) + "║");
-            userInterface.showMessage("║  Occupancy Rate: " + String.format("%-17.1f", calculateOccupancyRate()) + "%║");
-            userInterface.showMessage("╚══════════════════════════════════════╝");
+            userInterface.showMessage("        QUICK STATISTICS             ");
+            userInterface.showMessage(" Total Revenue: $" + String.format("%-19.2f", totalRevenue));
+            userInterface.showMessage(" Confirmed Reservations: " + String.format("%-11d", confirmedReservations));
+            userInterface.showMessage(" Available Halls: " + String.format("%-18d", availableHalls));
+            userInterface.showMessage(" Occupancy Rate: " + String.format("%-17.1f", calculateOccupancyRate()));
 
         } catch (Exception e) {
             userInterface.showError("Error viewing system reports: " + e.getMessage());
@@ -514,14 +474,6 @@ public class EmployeeController {
         userInterface.waitForEnter();
     }
 
-    // Private helper methods
-
-    /**
-     * Validate business rules for event-hall assignment
-     * @param event The event to validate
-     * @param hall The hall to validate
-     * @return true if all business rules pass, false otherwise
-     */
     private boolean validateBusinessRules(Event event, Hall hall) {
         // Rule 1: Hall capacity must accommodate attendees
         if (hall.getCapacity() < event.getAttendees()) {
@@ -547,12 +499,6 @@ public class EmployeeController {
         return true;
     }
 
-    /**
-     * Calculate total cost for an event in a specific hall
-     * @param event The event
-     * @param hall The hall
-     * @return Total cost for the event
-     */
     private double calculateEventCost(Event event, Hall hall) {
         // For simplicity, assume 4-hour standard event duration
         // In real system, this would be calculated from schedule
@@ -560,26 +506,14 @@ public class EmployeeController {
         return hall.getHourlyRate() * hours;
     }
 
-    /**
-     * Generate unique reservation ID
-     * @return New unique reservation ID
-     */
     private int generateReservationId() {
         return (int)(System.currentTimeMillis() % 100000);
     }
 
-    /**
-     * Get current date as string (simplified)
-     * @return Current date string
-     */
     private String getCurrentDate() {
         return "2025-01-25"; // Simplified for demo
     }
 
-    /**
-     * Get events that don't have assigned halls
-     * @return Array of pending events
-     */
     private Event[] getPendingEvents() {
         Event[] allEvents = reservationSystem.getEvents();
         Event[] pendingEvents = new Event[reservationSystem.getCurrentEventsCount()];
@@ -592,17 +526,12 @@ public class EmployeeController {
             }
         }
 
-        // Return sized array
         Event[] result = new Event[count];
         System.arraycopy(pendingEvents, 0, result, 0, count);
         return result;
     }
 
-    /**
-     * Find suitable halls for an event
-     * @param event The event to find halls for
-     * @return Array of suitable halls
-     */
+
     private Hall[] findSuitableHalls(Event event) {
         Hall[] allHalls = reservationSystem.getHalls();
         Hall[] suitableHalls = new Hall[reservationSystem.getCurrentHallsCount()];
@@ -623,12 +552,6 @@ public class EmployeeController {
         return result;
     }
 
-    /**
-     * Check if event type is allowed in hall
-     * @param hall The hall to check
-     * @param eventType The event type
-     * @return true if allowed, false otherwise
-     */
     private boolean isEventTypeAllowed(Hall hall, String eventType) {
         String[] allowedTypes = hall.getAllowedEventTypes();
         if (allowedTypes == null) return false;
@@ -641,10 +564,7 @@ public class EmployeeController {
         return false;
     }
 
-    /**
-     * Add event to waiting list
-     * @param event Event to add
-     */
+
     private void addEventToWaitingList(Event event) {
         WaitingList waitingList = reservationSystem.getWaitingList();
         if (!waitingList.isFull()) {
@@ -659,9 +579,6 @@ public class EmployeeController {
         }
     }
 
-    /**
-     * Process next event in waiting list
-     */
     private void processNextWaitingEvent() {
         WaitingList waitingList = reservationSystem.getWaitingList();
         Event[] pendingEvents = waitingList.getPendingEvents();
@@ -689,9 +606,7 @@ public class EmployeeController {
         userInterface.showMessage("No events in waiting list can be processed at this time.");
     }
 
-    /**
-     * Process all events in waiting list
-     */
+
     private void processAllWaitingEvents() {
         WaitingList waitingList = reservationSystem.getWaitingList();
         int processedCount = 0;
@@ -710,9 +625,6 @@ public class EmployeeController {
         userInterface.showMessage("Events that can be processed: " + processedCount);
     }
 
-    /**
-     * Remove event from waiting list
-     */
     private void removeEventFromWaitingList() {
         WaitingList waitingList = reservationSystem.getWaitingList();
         Event[] pendingEvents = waitingList.getPendingEvents();
@@ -740,10 +652,6 @@ public class EmployeeController {
         userInterface.showError("Event not found in waiting list.");
     }
 
-    /**
-     * Get reservations with pending payments
-     * @return Array of reservations with pending payments
-     */
     private Reservation[] getReservationsWithPendingPayments() {
         Reservation[] allReservations = reservationSystem.getReservations();
         Reservation[] pendingPayments = new Reservation[reservationSystem.getCurrentReservationsCount()];
@@ -763,11 +671,6 @@ public class EmployeeController {
         return result;
     }
 
-    // Statistics helper methods
-
-    /**
-     * Generate monthly events summary
-     */
     private void generateMonthlyEventsSummary() {
         userInterface.showMessage("Monthly Events Summary Report");
         userInterface.showMessage("Total Events This Month: " + reservationSystem.getCurrentEventsCount());
@@ -780,9 +683,6 @@ public class EmployeeController {
         }
     }
 
-    /**
-     * Generate monthly revenue report
-     */
     private void generateMonthlyRevenueReport() {
         double totalRevenue = calculateTotalRevenue();
         userInterface.showMessage("Monthly Revenue Report");
@@ -791,9 +691,6 @@ public class EmployeeController {
                 totalRevenue / Math.max(1, reservationSystem.getCurrentReservationsCount())));
     }
 
-    /**
-     * Generate hall utilization report
-     */
     private void generateHallUtilizationReport() {
         userInterface.showMessage("Hall Utilization Report");
         Hall[] halls = reservationSystem.getHalls();
@@ -809,9 +706,6 @@ public class EmployeeController {
                 String.format("%.1f", calculateOccupancyRate()) + "%");
     }
 
-    /**
-     * Generate event types analysis
-     */
     private void generateEventTypesAnalysis() {
         userInterface.showMessage("Event Types Analysis");
         String[] eventTypes = {"wedding", "corporate", "conference", "VIP", "birthday"};
@@ -825,10 +719,6 @@ public class EmployeeController {
         }
     }
 
-    /**
-     * Calculate total revenue from all reservations
-     * @return Total revenue
-     */
     private double calculateTotalRevenue() {
         double total = 0.0;
         Reservation[] reservations = reservationSystem.getReservations();
@@ -842,11 +732,6 @@ public class EmployeeController {
         return total;
     }
 
-    /**
-     * Count events by type
-     * @param eventType Type to count
-     * @return Count of events of specified type
-     */
     private int countEventsByType(String eventType) {
         int count = 0;
         Event[] events = reservationSystem.getEvents();
@@ -860,10 +745,6 @@ public class EmployeeController {
         return count;
     }
 
-    /**
-     * Get count of confirmed reservations
-     * @return Number of confirmed reservations
-     */
     private int getConfirmedReservationsCount() {
         int count = 0;
         Reservation[] reservations = reservationSystem.getReservations();
@@ -877,10 +758,6 @@ public class EmployeeController {
         return count;
     }
 
-    /**
-     * Get count of available halls
-     * @return Number of available halls
-     */
     private int getAvailableHallsCount() {
         int count = 0;
         Hall[] halls = reservationSystem.getHalls();
@@ -894,10 +771,6 @@ public class EmployeeController {
         return count;
     }
 
-    /**
-     * Calculate hall occupancy rate
-     * @return Occupancy rate as percentage
-     */
     private double calculateOccupancyRate() {
         int totalHalls = reservationSystem.getCurrentHallsCount();
         int occupiedHalls = totalHalls - getAvailableHallsCount();
@@ -905,14 +778,6 @@ public class EmployeeController {
         return totalHalls > 0 ? (occupiedHalls * 100.0 / totalHalls) : 0.0;
     }
 
-    // Utility methods for finding objects
-
-    /**
-     * Find event by ID
-     * @param events Array to search
-     * @param id ID to find
-     * @return Event if found, null otherwise
-     */
     private Event findEventById(Event[] events, int id) {
         for (Event event : events) {
             if (event != null && event.getId() == id) {
@@ -922,12 +787,6 @@ public class EmployeeController {
         return null;
     }
 
-    /**
-     * Find hall by number
-     * @param halls Array to search
-     * @param number Hall number to find
-     * @return Hall if found, null otherwise
-     */
     private Hall findHallByNumber(Hall[] halls, int number) {
         for (Hall hall : halls) {
             if (hall != null && hall.getNumber() == number) {
@@ -937,12 +796,6 @@ public class EmployeeController {
         return null;
     }
 
-    /**
-     * Find reservation by ID
-     * @param reservations Array to search
-     * @param id ID to find
-     * @return Reservation if found, null otherwise
-     */
     private Reservation findReservationById(Reservation[] reservations, int id) {
         for (Reservation reservation : reservations) {
             if (reservation != null && reservation.getReservationId() == id) {
@@ -952,11 +805,6 @@ public class EmployeeController {
         return null;
     }
 
-    // Additional management methods (simplified implementations)
-
-    /**
-     * Filter reservations by status
-     */
     private void filterReservationsByStatus() {
         String status = userInterface.getStringInput("Enter status to filter (pending, confirmed, cancelled, paid): ");
         Reservation[] allReservations = reservationSystem.getReservations();
@@ -980,9 +828,6 @@ public class EmployeeController {
         }
     }
 
-    /**
-     * Filter reservations by date
-     */
     private void filterReservationsByDate() {
         String date = userInterface.getStringInput("Enter date to filter (DD/MM/YYYY): ");
         userInterface.showMessage("Filtering by date: " + date);
@@ -991,34 +836,25 @@ public class EmployeeController {
         userInterface.showMessage("Date filtering functionality - Implementation requires date parsing logic");
     }
 
-    /**
-     * View detailed information about a specific reservation
-     */
     private void viewReservationDetails() {
         int id = userInterface.getIntInput("Enter reservation ID: ");
         Reservation[] allReservations = reservationSystem.getReservations();
         Reservation reservation = findReservationById(allReservations, id);
 
         if (reservation != null) {
-            userInterface.showMessage("\n╔══════════════════════════════════════╗");
-            userInterface.showMessage("║         RESERVATION DETAILS          ║");
-            userInterface.showMessage("╠══════════════════════════════════════╣");
-            userInterface.showMessage("║  Reservation ID: " + String.format("%-19d", reservation.getReservationId()) + "║");
-            userInterface.showMessage("║  Event: " + String.format("%-29s", reservation.getEvent().getName()) + "║");
-            userInterface.showMessage("║  Hall: #" + String.format("%-28d", reservation.getHall().getNumber()) + "║");
-            userInterface.showMessage("║  Status: " + String.format("%-27s", reservation.getStatus()) + "║");
-            userInterface.showMessage("║  Total Cost: $" + String.format("%-21.2f", reservation.getTotalCost()) + "║");
-            userInterface.showMessage("║  Date: " + String.format("%-29s", reservation.getReservationDate()) + "║");
-            userInterface.showMessage("║  Deposit Paid: " + String.format("%-21s", reservation.getEvent().isDepositPaid() ? "Yes" : "No") + "║");
-            userInterface.showMessage("╚══════════════════════════════════════╝");
+            userInterface.showMessage("         RESERVATION DETAILS          ");
+            userInterface.showMessage("  Reservation ID: " + String.format("%-19d", reservation.getReservationId()) );
+            userInterface.showMessage("  Event: " + String.format("%-29s", reservation.getEvent().getName()) );
+            userInterface.showMessage("  Hall: #" + String.format("%-28d", reservation.getHall().getNumber()));
+            userInterface.showMessage("  Status: " + String.format("%-27s", reservation.getStatus()));
+            userInterface.showMessage("  Total Cost: $" + String.format("%-21.2f", reservation.getTotalCost()));
+            userInterface.showMessage("  Date: " + String.format("%-29s", reservation.getReservationDate()));
+            userInterface.showMessage("  Deposit Paid: " + String.format("%-21s", reservation.getEvent().isDepositPaid() ? "Yes" : "No"));
         } else {
             userInterface.showError("Reservation not found.");
         }
     }
 
-    /**
-     * View all halls in the system
-     */
     private void viewAllHalls() {
         Hall[] halls = reservationSystem.getHalls();
         if (reservationSystem.getCurrentHallsCount() == 0) {
@@ -1029,9 +865,6 @@ public class EmployeeController {
         }
     }
 
-    /**
-     * Add a new hall to the system
-     */
     private void addNewHall() {
         try {
             userInterface.showMessage("Adding New Hall");
@@ -1074,9 +907,6 @@ public class EmployeeController {
         }
     }
 
-    /**
-     * Update hall information
-     */
     private void updateHallInformation() {
         try {
             int hallNumber = userInterface.getIntInput("Enter hall number to update: ");
@@ -1145,9 +975,6 @@ public class EmployeeController {
         }
     }
 
-    /**
-     * Remove a hall from the system
-     */
     private void removeHall() {
         try {
             int hallNumber = userInterface.getIntInput("Enter hall number to remove: ");
@@ -1199,9 +1026,6 @@ public class EmployeeController {
         }
     }
 
-    /**
-     * View all users in the system
-     */
     private void viewAllUsers() {
         User[] users = reservationSystem.getUsers();
         if (reservationSystem.getCurrentUsersCount() == 0) {
@@ -1219,9 +1043,6 @@ public class EmployeeController {
         }
     }
 
-    /**
-     * Add a new user to the system
-     */
     private void addNewUser() {
         try {
             userInterface.showMessage("Adding New User");
@@ -1279,9 +1100,6 @@ public class EmployeeController {
         }
     }
 
-    /**
-     * Update user information
-     */
     private void updateUserInformation() {
         try {
             String userId = userInterface.getStringInput("Enter user ID to update: ");
@@ -1343,9 +1161,6 @@ public class EmployeeController {
         }
     }
 
-    /**
-     * Remove a user from the system
-     */
     private void removeUser() {
         try {
             String userId = userInterface.getStringInput("Enter user ID to remove: ");

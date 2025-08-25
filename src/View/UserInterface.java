@@ -15,55 +15,40 @@ public class UserInterface {
 
     public void showMainMenu() {
         clearScreen();
-        System.out.println("╔══════════════════════════════════════╗");
-        System.out.println("║        HALL RESERVATION SYSTEM       ║");
-        System.out.println("╠══════════════════════════════════════╣");
-        System.out.println("║                                      ║");
-        System.out.println("║  1. Login as Organizer               ║");
-        System.out.println("║  2. Login as Employee                ║");
-        System.out.println("║  3. Exit System                      ║");
-        System.out.println("║                                      ║");
-        System.out.println("╚══════════════════════════════════════╝");
+        System.out.println(" HALL RESERVATION SYSTEM");
+        System.out.println("1. Login as Organizer");
+        System.out.println("2. Login as Employee");
+        System.out.println("3. Exit System");
         System.out.print("\nSelect an option: ");
     }
 
     public void showOrganizerMenu() {
         clearScreen();
-        System.out.println("╔══════════════════════════════════════╗");
-        System.out.println("║         ORGANIZER DASHBOARD          ║");
-        System.out.println("╠══════════════════════════════════════╣");
-        System.out.printf("║  Welcome, %-23s║\n", currentUser != null ? currentUser.getName() : "Guest");
-        System.out.println("║                                      ║");
-        System.out.println("║  1. Request Event Reservation       ║");
-        System.out.println("║  2. Check Hall Availability         ║");
-        System.out.println("║  3. View My Events                   ║");
-        System.out.println("║  4. View My Reservations             ║");
-        System.out.println("║  5. Cancel My Reservation           ║");
-        System.out.println("║  6. Update My Profile                ║");
-        System.out.println("║  7. Logout                           ║");
-        System.out.println("║                                      ║");
-        System.out.println("╚══════════════════════════════════════╝");
+        System.out.println("ORGANIZER DASHBOARD");
+        System.out.printf("Welcome, %-23s║\n", currentUser != null ? currentUser.getName() : "Guest");
+        System.out.println("1. Request Event Reservation");
+        System.out.println("2. Check Hall Availability");
+        System.out.println("3. View My Events");
+        System.out.println("4. View My Reservations");
+        System.out.println("5. Cancel My Reservation");
+        System.out.println("6. Update My Profile");
+        System.out.println("7. Logout");
         System.out.print("\nSelect an option: ");
     }
 
     public void showEmployeeMenu() {
         clearScreen();
-        System.out.println("╔══════════════════════════════════════╗");
-        System.out.println("║          EMPLOYEE DASHBOARD          ║");
-        System.out.println("╠══════════════════════════════════════╣");
-        System.out.printf("║  Welcome, %-23s║\n", currentUser != null ? currentUser.getName() : "Guest");
-        System.out.println("║                                      ║");
-        System.out.println("║  1. Assign Hall to Event            ║");
-        System.out.println("║  2. Manage Waiting List              ║");
-        System.out.println("║  3. View All Reservations           ║");
-        System.out.println("║  4. Process Payments                 ║");
-        System.out.println("║  5. Generate Statistics              ║");
-        System.out.println("║  6. Manage Halls                     ║");
-        System.out.println("║  7. Manage Users                     ║");
-        System.out.println("║  8. View System Reports              ║");
-        System.out.println("║  9. Logout                           ║");
-        System.out.println("║                                      ║");
-        System.out.println("╚══════════════════════════════════════╝");
+        System.out.println("EMPLOYEE DASHBOARD");
+        System.out.printf("Welcome, %-23s║\n", currentUser != null ? currentUser.getName() : "Guest");
+        System.out.println("  1. Assign Hall to Event ");
+        System.out.println("  2. Manage Waiting List  ");
+        System.out.println("  3. View All Reservations");
+        System.out.println("  4. Process Payments     ");
+        System.out.println("  5. Generate Statistics  ");
+        System.out.println("  6. Manage Halls         ");
+        System.out.println("  7. Manage Users         ");
+        System.out.println("  8. View System Reports  ");
+        System.out.println("  9. Logout               ");
         System.out.print("\nSelect an option: ");
     }
 
@@ -73,23 +58,19 @@ public class UserInterface {
             return;
         }
 
-        System.out.println("\n╔══════════════════════════════════════╗");
-        System.out.println("║            HALL DETAILS              ║");
-        System.out.println("╠══════════════════════════════════════╣");
-        System.out.printf("║  Hall Number: %-23d║\n", hall.getNumber());
-        System.out.printf("║  Capacity: %-26d║\n", hall.getCapacity());
-        System.out.printf("║  Hourly Rate: $%-21.2f║\n", hall.getHourlyRate());
-        System.out.printf("║  Status: %-28s║\n", hall.isAvailable() ? "Available" : "Occupied");
-        System.out.println("║                                      ║");
-        System.out.println("║  Allowed Event Types:                ║");
+        System.out.println("HALL DETAILS");
+        System.out.printf(" Hall Number: %-23d\n", hall.getNumber());
+        System.out.printf(" Capacity: %-26d\n", hall.getCapacity());
+        System.out.printf(" Hourly Rate: $%-21.2f\n", hall.getHourlyRate());
+        System.out.printf(" Status: %-28s║\n", hall.isAvailable() ? "Available" : "Occupied");
+        System.out.println(" Allowed Event Types:");
 
         String[] eventTypes = hall.getAllowedEventTypes();
         if (eventTypes != null) {
             for (String type : eventTypes) {
-                System.out.printf("║    • %-31s║\n", type);
+                System.out.printf("    • %-31s\n", type);
             }
         }
-        System.out.println("╚══════════════════════════════════════╝");
     }
 
     public void displayEventInfo(Event event) {
@@ -98,24 +79,21 @@ public class UserInterface {
             return;
         }
 
-        System.out.println("\n╔══════════════════════════════════════╗");
-        System.out.println("║            EVENT DETAILS             ║");
-        System.out.println("╠══════════════════════════════════════╣");
-        System.out.printf("║  Event ID: %-26d║\n", event.getId());
-        System.out.printf("║  Name: %-31s║\n", event.getName());
-        System.out.printf("║  Organizer: %-24s║\n", event.getOrganizer());
-        System.out.printf("║  Type: %-31s║\n", event.getEventType());
-        System.out.printf("║  Date: %-31s║\n", event.getDate());
-        System.out.printf("║  Schedule: %-25s║\n", event.getSchedule());
-        System.out.printf("║  Attendees: %-24d║\n", event.getAttendees());
-        System.out.printf("║  Deposit: %-27s║\n", event.isDepositPaid() ? "Paid" : "Pending");
+        System.out.println("EVENT DETAILS");
+        System.out.printf("Event ID: %-26d\n", event.getId());
+        System.out.printf("Name: %-31s\n", event.getName());
+        System.out.printf("Organizer: %-24s\n", event.getOrganizer());
+        System.out.printf("Type: %-31s\n", event.getEventType());
+        System.out.printf("Date: %-31s\n", event.getDate());
+        System.out.printf("Schedule: %-25s\n", event.getSchedule());
+        System.out.printf("Attendees: %-24d\n", event.getAttendees());
+        System.out.printf("Deposit: %-27s\n", event.isDepositPaid() ? "Paid" : "Pending");
 
         if (event.getAssignedHall() != null) {
-            System.out.printf("║  Assigned Hall: #%-19d║\n", event.getAssignedHall().getNumber());
+            System.out.printf("Assigned Hall: #%-19d\n", event.getAssignedHall().getNumber());
         } else {
-            System.out.println("║  Assigned Hall: Not assigned         ║");
+            System.out.println("  Assigned Hall: Not assigned         ");
         }
-        System.out.println("╚══════════════════════════════════════╝");
     }
 
     public void displayReservationInfo(Reservation reservation) {
@@ -124,32 +102,26 @@ public class UserInterface {
             return;
         }
 
-        System.out.println("\n╔══════════════════════════════════════╗");
-        System.out.println("║         RESERVATION DETAILS          ║");
-        System.out.println("╠══════════════════════════════════════╣");
-        System.out.printf("║  Reservation ID: %-19d║\n", reservation.getReservationId());
-        System.out.printf("║  Status: %-28s║\n", reservation.getStatus().toUpperCase());
-        System.out.printf("║  Reserved on: %-22s║\n", reservation.getReservationDate());
-        System.out.printf("║  Total Cost: $%-21.2f║\n", reservation.getTotalCost());
-        System.out.println("║                                      ║");
+        System.out.println("         RESERVATION DETAILS          ");
+        System.out.printf("  Reservation ID: %-19d\n", reservation.getReservationId());
+        System.out.printf("  Status: %-28s║\n", reservation.getStatus().toUpperCase());
+        System.out.printf("  Reserved on: %-22s║\n", reservation.getReservationDate());
+        System.out.printf("  Total Cost: $%-21.2f║\n", reservation.getTotalCost());
 
         if (reservation.getEvent() != null) {
             Event event = reservation.getEvent();
-            System.out.println("║  EVENT INFORMATION:                  ║");
-            System.out.printf("║    Name: %-28s║\n", event.getName());
-            System.out.printf("║    Date: %-28s║\n", event.getDate());
-            System.out.printf("║    Time: %-28s║\n", event.getSchedule());
+            System.out.println("EVENT INFORMATION:");
+            System.out.printf("Name: %-28s\n", event.getName());
+            System.out.printf("Date: %-28s\n", event.getDate());
+            System.out.printf("Time: %-28s\n", event.getSchedule());
         }
 
         if (reservation.getHall() != null) {
             Hall hall = reservation.getHall();
-            System.out.println("║                                      ║");
-            System.out.println("║  HALL INFORMATION:                   ║");
-            System.out.printf("║    Hall #%-27d║\n", hall.getNumber());
-            System.out.printf("║    Capacity: %-23d║\n", hall.getCapacity());
+            System.out.println("HALL INFORMATION:");
+            System.out.printf("Hall #%-27d\n", hall.getNumber());
+            System.out.printf("Capacity: %-23d\n", hall.getCapacity());
         }
-
-        System.out.println("╚══════════════════════════════════════╝");
     }
 
     public void displayHallsList(Hall[] halls) {
@@ -158,8 +130,7 @@ public class UserInterface {
             return;
         }
 
-        System.out.println("\n╔══════════════════════════════════════════════════════════════════════════╗");
-        System.out.println("║                                HALLS LIST                               ║");
+        System.out.println("                                HALLS LIST                               ");
         System.out.println("╠═══════╦════════════╦═══════════╦════════════╦═══════════════════════════╣");
         System.out.println("║ Hall# ║ Capacity   ║ Rate/Hour ║   Status   ║      Event Types          ║");
         System.out.println("╠═══════╬════════════╬═══════════╬════════════╬═══════════════════════════╣");
@@ -272,9 +243,7 @@ public class UserInterface {
 
     public Hall getHallInput() {
         try {
-            System.out.println("\n═══════════════════════════════════════");
             System.out.println("        ADD NEW HALL");
-            System.out.println("═══════════════════════════════════════");
 
             int number = getIntInput("Enter hall number: ");
             int capacity = getIntInput("Enter hall capacity: ");
@@ -313,9 +282,7 @@ public class UserInterface {
 
     public Event getEventInput() {
         try {
-            System.out.println("\n═══════════════════════════════════════");
             System.out.println("        CREATE NEW EVENT");
-            System.out.println("═══════════════════════════════════════");
 
             int id = getIntInput("Enter event ID: ");
             String name = getStringInput("Enter event name: ");
@@ -335,9 +302,7 @@ public class UserInterface {
 
     public User getUserInput() {
         try {
-            System.out.println("\n═══════════════════════════════════════");
             System.out.println("        CREATE NEW USER");
-            System.out.println("═══════════════════════════════════════");
 
             String name = getStringInput("Enter full name: ");
             String id = getStringInput("Enter user ID: ");
@@ -401,15 +366,15 @@ public class UserInterface {
     }
 
     public void showMessage(String message) {
-        System.out.println("\n🔵 " + message);
+        System.out.println("\n" + message);
     }
 
     public void showError(String errorMessage) {
-        System.out.println("\n❌ ERROR: " + errorMessage);
+        System.out.println("\n ERROR: " + errorMessage);
     }
 
     public void showSuccess(String successMessage) {
-        System.out.println("\n✅ SUCCESS: " + successMessage);
+        System.out.println("\nSUCCESS: " + successMessage);
     }
 
     public void waitForEnter() {
@@ -433,9 +398,7 @@ public class UserInterface {
     }
 
     public String[] getLoginCredentials() {
-        System.out.println("\n═══════════════════════════════════════");
         System.out.println("              LOGIN");
-        System.out.println("═══════════════════════════════════════");
 
         String userId = getStringInput("Enter User ID: ");
         if (userId.isEmpty()) {
